@@ -1,0 +1,3 @@
+/* Seller Dashboard — layout styled with Tailwind utilities */
+.seller-dashboard .s-empty h3 { color: #1f2937; }
+.seller-dashboard .s-empty p { color: #64748b; }

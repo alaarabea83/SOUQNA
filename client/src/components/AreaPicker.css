@@ -1,0 +1,157 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17,17,17,0.45);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  animation: fadeIn 220ms ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-sheet {
+  width: min(720px, 92vw);
+  max-width: 92vw;
+  max-height: min(84vh, 760px);
+  background: #fff;
+  border-radius: 24px;
+  padding: 18px 22px 22px;
+  overflow: hidden;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  box-sizing: border-box;
+  animation: sheetUp 300ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+@keyframes sheetUp { from { opacity: 0; transform: translateY(30px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.modal-handle {
+  width: 48px;
+  height: 5px;
+  background: #e2e2e2;
+  border-radius: 999px;
+  margin: 0 auto 14px;
+}
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.modal-head > div:first-child { min-width: 0; flex: 1; }
+.modal-kicker { margin: 0 0 6px; color: var(--orange); font-size: 13px; font-weight: 700; }
+.modal-title { margin: 0; font-size: 28px; font-weight: 800; color: var(--charcoal); line-height: 1.25; }
+.modal-sub { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.modal-close {
+  width: 44px; height: 44px;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: #fff; color: var(--charcoal);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+.modal-close:hover { background: #f7f7f7; }
+
+.area-search-wrap { position: relative; margin-bottom: 14px; min-width: 0; }
+.area-search-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #888; pointer-events: none; }
+.area-search {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 14px 48px 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  background: #fbfbfb;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.area-search:focus { border-color: #efc1a0; box-shadow: 0 0 0 4px rgba(243,106,16,0.07); background: #fff; }
+
+.area-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 2px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.area-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: right;
+  transition: all var(--transition);
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.area-item:hover { border-color: #ebcdb7; background: #fffaf7; }
+.area-item.selected { border-color: var(--orange); background: var(--orange-soft); }
+.area-item-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--charcoal);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.area-item-radio {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid #d4d4d4;
+  background: #fff;
+  flex-shrink: 0;
+  position: relative;
+}
+.area-item.selected .area-item-radio { border-color: var(--orange); }
+.area-item.selected .area-item-radio::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background: var(--orange);
+  border-radius: 50%;
+}
+.area-empty {
+  grid-column: 1 / -1;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (min-width: 900px) {
+  .modal-backdrop { align-items: center; }
+  .modal-sheet { border-radius: 24px; }
+}
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 12px;
+    align-items: center;
+  }
+  .modal-sheet {
+    width: 92vw;
+    max-width: 92vw;
+    padding: 14px 14px 16px;
+    max-height: 86vh;
+    border-radius: 20px;
+  }
+  .modal-head { gap: 10px; }
+  .modal-title { font-size: 22px; }
+  .modal-sub { font-size: 13px; line-height: 1.7; }
+  .modal-close { width: 40px; height: 40px; }
+  .area-list { grid-template-columns: 1fr; }
+  .area-item { padding: 13px 14px; }
+}
